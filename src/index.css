@@ -1,0 +1,231 @@
+/* ============================================================
+   SAATHI — Global Styles (with Light / Dark Theme Support)
+   Senior-citizen companion app: large text, high contrast
+   ============================================================ */
+
+/* ─── Google Font Import ─── */
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
+
+/* ========== DARK THEME (default) ========== */
+:root, [data-theme="dark"] {
+  --bg-primary: #0B1120;
+  --bg-surface: #141D2F;
+  --bg-surface-hover: #1C2844;
+  --bg-card: #182337;
+  --bg-overlay: rgba(11, 17, 32, 0.92);
+  --text-primary: #FFFFFF;
+  --text-secondary: #A8B8D0;
+  --text-muted: #6B7C93;
+  --border-color: #2A3550;
+  --accent: #F5A623;
+  --accent-glow: rgba(245, 166, 35, 0.25);
+  --green: #34C759;
+  --green-dark: #248A3D;
+  --red: #FF3B30;
+  --red-dark: #C62828;
+  --red-glow: rgba(255, 59, 48, 0.2);
+  --blue: #007AFF;
+  --page-bg: #06090F;
+  --phone-shadow: 0 25px 60px rgba(0, 0, 0, 0.6);
+  --font: 'Nunito', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --fs-sm: 16px; --fs-base: 18px; --fs-md: 20px;
+  --fs-lg: 24px; --fs-xl: 28px; --fs-2xl: 34px; --fs-3xl: 42px;
+  --space-xs: 6px; --space-sm: 12px; --space-md: 18px;
+  --space-lg: 28px; --space-xl: 40px;
+  --radius-sm: 10px; --radius-md: 16px; --radius-lg: 24px; --radius-full: 999px;
+  --transition-fast: 150ms ease; --transition-normal: 250ms ease; --transition-slow: 400ms ease;
+}
+
+/* ========== LIGHT THEME ========== */
+[data-theme="light"] {
+  --bg-primary: #F5F7FA;
+  --bg-surface: #FFFFFF;
+  --bg-surface-hover: #EEF2F7;
+  --bg-card: #FFFFFF;
+  --bg-overlay: rgba(245, 247, 250, 0.94);
+  --text-primary: #1A2340;
+  --text-secondary: #4A5568;
+  --text-muted: #8896A8;
+  --border-color: #D8E0EC;
+  --accent: #D97706;
+  --accent-glow: rgba(217, 119, 6, 0.2);
+  --green: #16A34A;
+  --green-dark: #15803D;
+  --red: #DC2626;
+  --red-dark: #B91C1C;
+  --red-glow: rgba(220, 38, 38, 0.15);
+  --blue: #2563EB;
+  --page-bg: #DDE3EC;
+  --phone-shadow: 0 25px 60px rgba(0, 0, 0, 0.25);
+}
+
+/* ─── Reset ─── */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { font-size: var(--fs-base); -webkit-font-smoothing: antialiased; }
+
+body {
+  font-family: var(--font);
+  background: var(--page-bg);
+  color: var(--text-primary);
+  line-height: 1.5;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: background 0.4s ease, color 0.3s ease;
+}
+
+#root {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+button {
+  cursor: pointer;
+  font-family: var(--font);
+  border: none;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+img { display: block; max-width: 100%; }
+
+/* ─── Phone Frame ─── */
+.phone-frame {
+  width: 430px;
+  max-width: 100%;
+  height: 932px;
+  max-height: 95vh;
+  background: var(--bg-primary);
+  border-radius: 48px;
+  border: 3px solid var(--border-color);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.04),
+    var(--phone-shadow),
+    0 0 120px rgba(245, 166, 35, 0.06);
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+/* Notch */
+.phone-frame::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 50%;
+  transform: translateX(-50%);
+  width: 160px; height: 34px;
+  background: #000;
+  border-radius: 0 0 20px 20px;
+  z-index: 100;
+}
+
+/* Status bar spacer */
+.phone-status-bar { height: 54px; flex-shrink: 0; }
+
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--text-muted); border-radius: 4px; }
+
+/* ─── Animations ─── */
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes slideDown { from { opacity: 0; transform: translateY(-100%); } to { opacity: 1; transform: translateY(0); } }
+@keyframes pulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.08); opacity: 0.85; } }
+@keyframes ripple { 0% { box-shadow: 0 0 0 0 rgba(52, 199, 89, 0.5); } 100% { box-shadow: 0 0 0 30px rgba(52, 199, 89, 0); } }
+@keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+@keyframes breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.03); } }
+
+/* ─── Bottom Nav ─── */
+.bottom-nav {
+  background: var(--bg-surface);
+  border-top: 1.5px solid var(--border-color);
+  display: flex;
+  align-items: stretch;
+  flex-shrink: 0;
+  z-index: 99;
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+.nav-tab {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 4px 14px;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font);
+  font-size: 12px;
+  font-weight: 700;
+  gap: 4px;
+  transition: color 0.2s, background 0.2s;
+  -webkit-tap-highlight-color: transparent;
+  min-height: 68px;
+}
+.nav-tab:hover { background: var(--bg-surface-hover); }
+.nav-tab.active { color: var(--accent); }
+.nav-tab .nav-icon { font-size: 26px; }
+.nav-tab.active .nav-icon { filter: drop-shadow(0 0 6px var(--accent)); }
+
+/* ─── Theme Toggle Button ─── */
+.theme-toggle-btn {
+  position: absolute;
+  top: 58px;
+  right: 18px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--bg-card);
+  border: 1.5px solid var(--border-color);
+  color: var(--text-primary);
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+.theme-toggle-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+/* ─── Lang Selector Bar ─── */
+.lang-selector-bar {
+  position: absolute;
+  top: 58px;
+  left: 18px;
+  display: flex;
+  gap: 6px;
+  z-index: 200;
+}
+.lang-btn {
+  padding: 6px 10px;
+  border-radius: 20px;
+  background: var(--bg-card);
+  border: 1.5px solid var(--border-color);
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.lang-btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}

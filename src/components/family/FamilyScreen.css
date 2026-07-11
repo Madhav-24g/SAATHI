@@ -1,0 +1,243 @@
+/* ============================================================
+   FamilyScreen.css — Family Connect + Wellbeing module
+   ============================================================ */
+
+/* ─── Layout ─── */
+.family-screen {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 0 var(--space-md) var(--space-lg);
+  position: relative;
+  padding-top: 50px; /* clear the lang/theme bar */
+}
+
+/* ─── Header ─── */
+.family-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-md) 0 var(--space-md);
+  animation: slideUp 0.5s ease;
+}
+.family-back-btn {
+  display: flex; align-items: center; gap: 8px;
+  background: var(--bg-surface);
+  border: 2px solid var(--text-muted);
+  color: var(--text-primary);
+  border-radius: var(--radius-sm);
+  padding: 8px 14px;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  cursor: pointer;
+  min-height: 48px;
+  transition: all var(--transition-fast);
+  font-family: var(--font);
+}
+.family-back-btn:hover  { border-color: var(--accent); color: var(--accent); transform: translateX(-2px); }
+.family-back-btn:active { transform: scale(0.95); }
+
+.family-title {
+  font-size: var(--fs-xl);
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  background: linear-gradient(135deg, var(--accent) 0%, #FFD97D 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.family-subtitle { font-size: var(--fs-sm); color: var(--text-secondary); margin-top: 2px; }
+.family-header-badge {
+  width: 48px; height: 48px;
+  border-radius: var(--radius-full);
+  background: linear-gradient(135deg, var(--accent), #FFD97D);
+  display: flex; align-items: center; justify-content: center;
+}
+.badge-count { font-size: var(--fs-md); font-weight: 700; color: var(--bg-primary); }
+
+/* ─── Contact Grid — FIXED alignment ─── */
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-md);
+  animation: slideUp 0.6s ease;
+}
+
+/* ─── Contact Card ─── */
+.contact-card {
+  background: var(--bg-card);
+  border-radius: var(--radius-md);
+  padding: var(--space-md) var(--space-sm) var(--space-md);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-xs);
+  border: 1.5px solid transparent;
+  transition: border-color var(--transition-normal), transform var(--transition-normal), box-shadow var(--transition-normal);
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  box-sizing: border-box;
+}
+.contact-card:hover, .contact-card:focus-visible {
+  border-color: rgba(245,166,35,0.4);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+}
+
+/* Avatar */
+.contact-avatar-wrap {
+  position: relative;
+  width: 76px; height: 76px;
+  flex-shrink: 0;
+}
+.contact-avatar {
+  width: 76px; height: 76px;
+  border-radius: var(--radius-full);
+  object-fit: cover;
+  background: var(--bg-surface);
+  border: 3px solid var(--accent);
+  display: block;
+}
+.contact-avatar-ring {
+  position: absolute; inset: -5px;
+  border-radius: var(--radius-full);
+  border: 2px solid rgba(245,166,35,0.15);
+  pointer-events: none;
+}
+.contact-name   { font-size: var(--fs-md); font-weight: 700; color: var(--text-primary); margin-top: var(--space-xs); }
+.contact-relation { font-size: 14px; color: var(--text-secondary); font-weight: 600; }
+
+/* Call button */
+.contact-call-btn {
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  width: 100%;
+  min-height: 48px;
+  margin-top: var(--space-sm);
+  padding: var(--space-sm);
+  border-radius: var(--radius-sm);
+  background: linear-gradient(135deg, var(--green), #2EBD54);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  transition: background var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
+  font-family: var(--font);
+}
+.contact-call-btn:hover  { transform: scale(1.03); box-shadow: 0 4px 20px rgba(52,199,89,0.35); }
+.contact-call-btn:active { transform: scale(0.97); }
+.call-icon { flex-shrink: 0; }
+
+/* ─── Call Overlay ─── */
+.call-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, #0A1628 0%, #0F1D35 50%, #0A1628 100%);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  z-index: 200; animation: fadeIn 0.35s ease; gap: var(--space-sm);
+}
+.call-rings { position: absolute; width: 200px; height: 200px; display: flex; align-items: center; justify-content: center; }
+.call-ring {
+  position: absolute; border-radius: var(--radius-full);
+  border: 2px solid rgba(52,199,89,0.3); animation: ripple 2s infinite;
+}
+.call-ring-1 { width: 130px; height: 130px; animation-delay: 0s; }
+.call-ring-2 { width: 170px; height: 170px; animation-delay: 0.5s; }
+.call-ring-3 { width: 210px; height: 210px; animation-delay: 1s; }
+.call-avatar {
+  width: 110px; height: 110px;
+  border-radius: var(--radius-full);
+  border: 4px solid var(--green);
+  object-fit: cover;
+  background: var(--bg-surface);
+  position: relative; z-index: 1;
+  animation: breathe 2s ease-in-out infinite;
+}
+.call-name   { font-size: var(--fs-2xl); font-weight: 800; margin-top: var(--space-md); color: #fff; }
+.call-status { font-size: var(--fs-lg); font-weight: 600; }
+.call-status--active { color: var(--green); }
+.call-status--ended  { color: var(--text-secondary); }
+.call-dots span { animation: pulse 1.4s infinite; font-size: var(--fs-2xl); font-weight: 800; }
+.call-dots span:nth-child(2) { animation-delay: 0.2s; }
+.call-dots span:nth-child(3) { animation-delay: 0.4s; }
+.call-phone { font-size: var(--fs-sm); color: var(--text-muted); margin-top: var(--space-xs); }
+.call-actions { margin-top: var(--space-xl); }
+.call-end-btn {
+  width: 72px; height: 72px; border-radius: var(--radius-full);
+  background: var(--red); color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+  box-shadow: 0 0 30px rgba(255,59,48,0.4);
+}
+.call-end-btn:hover { transform: scale(1.08); box-shadow: 0 0 40px rgba(255,59,48,0.6); }
+.call-dismiss-btn {
+  min-width: 160px; min-height: 56px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  border: 2px solid var(--text-muted);
+  color: var(--text-primary);
+  font-size: var(--fs-md); font-weight: 700;
+  transition: all var(--transition-fast);
+  font-family: var(--font);
+}
+.call-dismiss-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+/* ─── Wellbeing Overlay ─── */
+.wellbeing-overlay {
+  position: absolute; inset: 0;
+  background: var(--bg-overlay);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 150; animation: fadeIn 0.5s ease; padding: var(--space-lg);
+}
+.wellbeing-content {
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  gap: var(--space-md); animation: slideUp 0.6s ease; max-width: 360px;
+}
+.wellbeing-emoji { font-size: 72px; animation: breathe 3s ease-in-out infinite; }
+.wellbeing-title { font-size: var(--fs-2xl); font-weight: 800; color: var(--text-primary); }
+.wellbeing-subtitle { font-size: var(--fs-lg); color: var(--text-secondary); font-weight: 500; line-height: 1.4; }
+.wellbeing-actions { display: flex; flex-direction: column; gap: var(--space-md); width: 100%; margin-top: var(--space-md); }
+.wellbeing-btn {
+  display: flex; align-items: center; justify-content: center; gap: var(--space-sm);
+  min-height: 72px; border-radius: var(--radius-md); font-size: var(--fs-lg); font-weight: 700;
+  width: 100%; transition: all var(--transition-normal); font-family: var(--font);
+}
+.wellbeing-btn--fine  { background: linear-gradient(135deg, var(--green), #2EBD54); color: #fff; box-shadow: 0 6px 24px rgba(52,199,89,0.3); }
+.wellbeing-btn--help  { background: linear-gradient(135deg, var(--accent), #FFB84D); color: var(--bg-primary); box-shadow: 0 6px 24px rgba(245,166,35,0.3); }
+.wellbeing-btn:hover  { transform: translateY(-2px); }
+.wellbeing-btn:active { transform: scale(0.97); }
+.wellbeing-btn-icon   { font-size: 30px; }
+.wellbeing-note { font-size: var(--fs-sm); color: var(--text-muted); margin-top: var(--space-sm); }
+
+/* ─── Notification Banners ─── */
+.banner-stack { position: sticky; top: 0; z-index: 100; display: flex; flex-direction: column; gap: var(--space-xs); padding-top: var(--space-xs); }
+.notification-banner {
+  display: flex; align-items: center; gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-sm);
+  min-height: 56px; cursor: pointer;
+  animation: slideDown 0.35s ease;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+.banner--exit { opacity: 0; transform: translateY(-20px); }
+.banner--info      { background: linear-gradient(135deg, rgba(52,199,89,0.12), rgba(52,199,89,0.06)); border: 1.5px solid rgba(52,199,89,0.4); }
+.banner--warning   { background: linear-gradient(135deg, rgba(245,166,35,0.12), rgba(245,166,35,0.06)); border: 1.5px solid rgba(245,166,35,0.4); }
+.banner--emergency { background: linear-gradient(135deg, rgba(255,59,48,0.18), rgba(255,59,48,0.08)); border: 1.5px solid rgba(255,59,48,0.5); box-shadow: 0 0 20px var(--red-glow); }
+.banner-icon    { font-size: 22px; flex-shrink: 0; }
+.banner-message { flex: 1; font-size: var(--fs-sm); font-weight: 600; color: var(--text-primary); line-height: 1.3; }
+.banner-close   { width: 32px; height: 32px; border-radius: var(--radius-full); background: rgba(128,128,128,0.1); color: var(--text-secondary); font-size: 16px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: background var(--transition-fast); }
+.banner-close:hover { background: rgba(128,128,128,0.2); }
+
+/* ─── Dev Toolbar ─── */
+.dev-toolbar { margin-top: auto; padding: var(--space-lg) 0 var(--space-sm); display: flex; justify-content: center; }
+.dev-btn {
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-sm);
+  background: rgba(255,59,48,0.06);
+  border: 1px dashed rgba(255,59,48,0.25);
+  color: var(--red); font-size: 13px; font-weight: 600;
+  transition: all var(--transition-fast); opacity: 0.7;
+  font-family: var(--font);
+}
+.dev-btn:hover { opacity: 1; }
